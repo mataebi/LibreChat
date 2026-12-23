@@ -1117,9 +1117,11 @@ async function loadToolDefinitionsWrapper({
 
   if (hasWebSearch) {
     toolContextMap[Tools.web_search] = buildWebSearchContext();
-    dynamicToolContextMap[Tools.web_search] = buildWebSearchDynamicContext(
-      getPromptTime(req.config, req),
-    );
+    if (!req.config?.webSearch?.stableToolPrompt) {
+      dynamicToolContextMap[Tools.web_search] = buildWebSearchDynamicContext(
+        getPromptTime(req.config, req),
+      );
+    }
   }
 
   /**
