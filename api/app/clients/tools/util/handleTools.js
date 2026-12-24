@@ -482,9 +482,11 @@ const loadTools = async ({
       );
       requestedTools[tool] = async () => {
         toolContextMap[tool] = buildWebSearchContext();
-        dynamicToolContextMap[tool] = buildWebSearchDynamicContext(
-          getPromptTime(options.req?.config, options.req),
-        );
+        if (!webSearch?.stableToolPrompt) {
+          dynamicToolContextMap[tool] = buildWebSearchDynamicContext(
+            getPromptTime(options.req?.config, options.req),
+          );
+        }
         return createSearchTool({
           ...result.authResult,
           httpAgent,

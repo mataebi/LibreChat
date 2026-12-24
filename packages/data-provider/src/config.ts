@@ -5615,6 +5615,13 @@ export function normalizeSearxngEngines(engines?: string | string[]): string | u
 
 export const webSearchSchema = z.object({
   allowedAddresses: allowedAddressesSchema,
+  /**
+   * When true, the web_search tool's system prompt is byte-stable (no dynamic
+   * conversation-date line), so deployments using prefix/LCP context caching
+   * (e.g. llama.cpp) can reuse the cached prompt prefix. Default false keeps
+   * the current behavior (date injected).
+   */
+  stableToolPrompt: z.boolean().optional().default(false),
   serperApiKey: z.string().optional().default('${SERPER_API_KEY}'),
   serperApiKeyPreview: apiKeyPreviewSchema,
   searxngInstanceUrl: z.string().optional().default('${SEARXNG_INSTANCE_URL}'),
