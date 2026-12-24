@@ -749,6 +749,7 @@ export class MCPOAuthHandler {
     tokenExchangeMethod?: TokenExchangeMethodEnum,
     allowedDomains?: string[] | null,
     allowedAddresses?: string[] | null,
+    clientIdMetadataDocumentUrl?: string,
   ): Promise<OAuthClientInformation> {
     logger.debug(
       `[MCPOAuth] Starting client registration for ${sanitizeUrlForLogging(serverUrl)}, server metadata:`,
@@ -800,6 +801,31 @@ export class MCPOAuthHandler {
     const availableScopes = resourceMetadata?.scopes_supported || metadata.scopes_supported;
     if (availableScopes) {
       clientMetadata.scope = availableScopes.join(' ');
+    }
+
+    /**
+     * CIMD (SEP-991): when the server advertises `client_id_metadata_document_supported`, use
+     * the URL-based client id (LibreChat's Client ID Metadata Document URL) instead of dynamic
+     * client registration. The authorization server fetches that document to learn the client's
+     * metadata, so no registration POST is required. Public client (`none` auth) — no secret.
+     */
+    if (metadata.client_id_metadata_document_supported === true) {
+      if (!clientIdMetadataDocumentUrl) {
+        throw new Error(
+          `[MCPOAuth] ${sanitizeUrlForLogging(serverUrl)} advertises client_id_metadata_document_supported but no client metadata document URL is available`,
+        );
+      }
+      logger.debug(
+        `[MCPOAuth] Using Client ID Metadata Document (CIMD) for ${sanitizeUrlForLogging(serverUrl)}: ${sanitizeUrlForLogging(clientIdMetadataDocumentUrl)}`,
+      );
+      return {
+        client_id: clientIdMetadataDocumentUrl,
+        redirect_uris: [redirectUri || this.getDefaultRedirectUri()],
+        grant_types: requestedGrantTypes,
+        response_types: metadata.response_types_supported || ['code'],
+        scope: clientMetadata.scope,
+        token_endpoint_auth_method: 'none',
+      };
     }
 
     logger.debug(
@@ -1171,6 +1197,7 @@ export class MCPOAuthHandler {
           config?.token_exchange_method,
           allowedDomains,
           allowedAddresses,
+          config?.client_id_metadata_document_url ?? this.getClientMetadataDocumentUrl(serverName),
         );
         logger.debug(`[MCPOAuth] Client registered with ID: ${clientInfo.client_id}`);
       }
@@ -1814,6 +1841,20 @@ export class MCPOAuthHandler {
     const callbackPath = serverName
       ? `/api/mcp/${serverName}/oauth/callback`
       : '/api/mcp/oauth/callback';
+    return getOAuthCallbackUrl(baseUrl, callbackPath);
+  }
+
+  /**
+   * Public URL of LibreChat's Client ID Metadata Document for a server (CIMD / SEP-991).
+   * The authorization server fetches this document to learn the client's metadata (name,
+   * redirect_uris, token auth method), so it must be reachable by that server. Mirrors
+   * {@link getDefaultRedirectUri}'s base URL and path layout.
+   */
+  private static getClientMetadataDocumentUrl(serverName: string): string {
+    const baseUrl = process.env.DOMAIN_SERVER || 'http://localhost:3080';
+    const callbackPath = serverName
+      ? `/api/mcp/${serverName}/oauth/client-metadata`
+      : '/api/mcp/oauth/client-metadata';
     return getOAuthCallbackUrl(baseUrl, callbackPath);
   }
 

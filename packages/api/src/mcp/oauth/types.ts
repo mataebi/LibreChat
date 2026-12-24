@@ -20,6 +20,12 @@ export interface OAuthMetadata {
   code_challenge_methods_supported?: string[];
   /** Dynamic client registration endpoint (RFC 7591) */
   registration_endpoint?: string;
+  /**
+   * Whether the authorization server supports Client ID Metadata Documents (CIMD / SEP-991):
+   * URL-based client identifiers. When true, the client uses its metadata document URL as its
+   * `client_id` instead of registering dynamically. See `client_id_metadata_document_supported`.
+   */
+  client_id_metadata_document_supported?: boolean;
   /** Revocation endpoint */
   revocation_endpoint?: string;
   /** Revocation endpoint auth methods supported */
