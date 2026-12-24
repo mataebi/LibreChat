@@ -75,7 +75,7 @@ function Tool({
                 )}
               </span>
             )}
-            <span className="min-w-0 truncate">{label}</span>
+            <span className="min-w-0 truncate text-[calc(var(--spacing)*3.5*var(--tool-indicator-scale,1))] leading-none">{label}</span>
             {trailing}
           </Button>
         }
