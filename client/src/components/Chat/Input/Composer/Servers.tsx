@@ -68,7 +68,12 @@ export function ServersChip({ entry, triggerRef }: ServersChipProps) {
       haspopup="dialog"
       buttonRef={triggerRef}
       onClick={entry.onSelect}
-      trailing={<ChevronDown className="size-3.5 shrink-0 opacity-70" aria-hidden="true" />}
+      trailing={
+        <ChevronDown
+          className="h-[calc(var(--spacing)*3.5*var(--tool-indicator-scale,1))] w-[calc(var(--spacing)*3.5*var(--tool-indicator-scale,1))] shrink-0 opacity-70"
+          aria-hidden="true"
+        />
+      }
       data-testid="composer-mcp-servers"
     />
   );

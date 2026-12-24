@@ -4547,6 +4547,13 @@ export const interfaceSchema = z
       .optional(),
     termsOfService: termsOfServiceSchema.optional(),
     customWelcome: z.string().optional(),
+    /**
+     * Factor applied to the size of the composer's tool indicators (the small
+     * toggle pills for tools and MCP servers). 1 = upstream default, <1 compact,
+     * >1 larger. Drives a single `--tool-indicator-scale` CSS variable so pill,
+     * label, icon and the remove (×) control scale proportionally.
+     */
+    toolIndicatorScale: z.number().min(0.5).max(1.5).default(1),
     /** What heads the welcome screen when an agent or branded spec is
      *  selected: its name (`entity`), or the time-of-day greeting with the user's
      *  name (`greeting`) for deployments whose header selector already names it.

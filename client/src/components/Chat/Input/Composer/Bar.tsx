@@ -16,6 +16,7 @@ import useChipPacking from '~/hooks/Input/useChipPacking';
 import { useBadgeRowContext } from '~/Providers';
 import TokenUsage from '../TokenUsage';
 import { useLocalize } from '~/hooks';
+import { useGetStartupConfig } from '~/data-provider';
 import Thinking from './Thinking';
 import Palette from '../Palette';
 import { cn } from '~/utils';
@@ -261,6 +262,8 @@ function Bar({
 }: BarProps) {
   const localize = useLocalize();
   const context = useBadgeRowContext();
+  const { data: startupConfig } = useGetStartupConfig();
+  const toolIndicatorScale = startupConfig?.interface?.toolIndicatorScale ?? 1;
   /* Latched on the palette's first open and never released: the skills catalog
      is only walked for composers whose palette was actually used, and closing
      it keeps the pages cached rather than refetching per open. */
@@ -385,7 +388,11 @@ function Bar({
   };
 
   return (
-    <div ref={rootRef} className={barClass}>
+    <div
+      ref={rootRef}
+      className={barClass}
+      style={{ ['--tool-indicator-scale' as string]: String(toolIndicatorScale) }}
+    >
       {/* Full-width rows, so the chips run right across the composer including
           the corner the `+` sits in. Labelled the same as the row below: one
           set of tools that happens to need two rows to fit.

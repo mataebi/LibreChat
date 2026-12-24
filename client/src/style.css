@@ -935,26 +935,15 @@ html[data-input-modality='keyboard'] .animate-popover-top-left {
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 }
 
-/* Composer tool/MCP pills: compact. Scoped to the composer's active chips
-   (data-testid="composer-active-*") so other Chip instances are unaffected. */
-[data-testid^="composer-active-"] {
-  min-height: calc(var(--spacing) * 2.5);
-  padding-block: calc(var(--spacing) * 0.32);
-  padding-inline: calc(var(--spacing) * 0.8);
-  gap: calc(var(--spacing) * 0.32);
-}
-[data-testid^="composer-active-"] > span[class*="truncate"] > span {
-  font-size: 11px;
-}
-[data-testid^="composer-active-"] button {
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-}
-[data-testid^="composer-active-"] button svg {
-  width: calc(var(--spacing) * 2);
-  height: calc(var(--spacing) * 2);
-}
-[data-testid^="composer-active-"] > span:first-child > * {
-  width: calc(var(--spacing) * 3.2);
-  height: calc(var(--spacing) * 3.2);
+/* Composer tool/MCP indicator size is config-driven via
+   `interface.toolIndicatorScale`: the composer root (Bar.tsx) sets
+   `--tool-indicator-scale`, and the chip components (Button `composer-tool`
+   variant, Tool, ServersChip) scale their box, font, icon, check badge and
+   chevron proportionally through `calc(... * var(--tool-indicator-scale,1))`.
+   This block only covers the remove (×) control and any passed-in icon glyphs
+   that carry their own size class, so they scale in lockstep with the chip. */
+[data-testid^="composer-active-"] svg,
+[data-testid="composer-mcp-servers"] svg {
+  width: calc(var(--spacing) * 4 * var(--tool-indicator-scale, 1));
+  height: calc(var(--spacing) * 4 * var(--tool-indicator-scale, 1));
 }

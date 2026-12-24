@@ -359,7 +359,7 @@ const buttonVariantRecipe = cva(
          *  is a launcher that opens something, and keeps the outline. `data-split` squares its end
          *  where a second control, such as a mode menu, continues the same pill. */
         'composer-tool':
-          'gap-1.5 rounded-theme-control data-[split]:rounded-e-none border border-border-medium bg-transparent text-sm font-normal text-text-secondary hover:bg-surface-hover hover:text-text-primary focus-visible:ring-offset-0 aria-expanded:bg-surface-hover aria-expanded:text-text-primary aria-pressed:border-transparent aria-pressed:bg-accent-primary/15 aria-pressed:text-accent-primary-hover aria-pressed:hover:bg-accent-primary/25 aria-pressed:hover:text-accent-primary-hover',
+          'gap-[calc(var(--spacing)*1.5*var(--tool-indicator-scale,1))] rounded-theme-control data-[split]:rounded-e-none border border-border-medium bg-transparent text-[calc(0.875rem*var(--tool-indicator-scale,1))] font-normal text-text-secondary hover:bg-surface-hover hover:text-text-primary focus-visible:ring-offset-0 aria-expanded:bg-surface-hover aria-expanded:text-text-primary aria-pressed:border-transparent aria-pressed:bg-accent-primary/15 aria-pressed:text-accent-primary-hover aria-pressed:hover:bg-accent-primary/25 aria-pressed:hover:text-accent-primary-hover',
         /** An invisible target laid over a custom-drawn control, such as a stop on a slider rail:
          *  it draws only its focus ring, inside its own box. */
         'hit-area':
@@ -520,7 +520,7 @@ const buttonVariantRecipe = cva(
       { variant: 'pill-toggle', size: 'default', class: 'h-auto px-2 py-0.5' },
       { variant: 'composer-pill', size: 'default', class: 'h-theme-button-compact px-2.5 py-0' },
       { variant: 'composer-trigger', size: 'default', class: 'h-theme-button-compact px-2 py-0' },
-      { variant: 'composer-tool', size: 'default', class: 'h-theme-button-compact px-2.5 py-0' },
+      { variant: 'composer-tool', size: 'default', class: 'h-[calc(var(--spacing)*8*var(--tool-indicator-scale,1))] px-[calc(var(--spacing)*2.5*var(--tool-indicator-scale,1))] py-0' },
       { variant: 'hit-area', size: 'default', class: 'h-auto p-0' },
       { variant: 'disclosure-line', size: 'default', class: 'h-auto p-0' },
       { variant: 'disclosure-panel', size: 'default', class: 'h-auto px-3' },
