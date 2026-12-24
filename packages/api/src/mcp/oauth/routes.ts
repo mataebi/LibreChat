@@ -14,6 +14,7 @@ import { getMCPServerGeneration } from './cleanup';
 import { PENDING_STALE_MS } from '~/flow/manager';
 import { resolveMCPOAuthTarget } from './target';
 import { getBasePath } from '~/utils/path';
+import { getOAuthCallbackUrl } from '~/oauth/url';
 
 type OAuthParams = { serverName: string };
 type AuthenticatedOAuthRequest = Request<OAuthParams> & {
@@ -330,6 +331,42 @@ export function createMCPOAuthBindHandler(deps: BindDependencies): RequestHandle
     } catch (error) {
       logger.error('[MCP OAuth] Failed to set CSRF binding cookie', getSafeErrorMetadata(error));
       res.status(500).json({ error: 'Failed to bind OAuth flow' });
+    }
+  };
+}
+
+/**
+ * Serves LibreChat's Client ID Metadata Document (CIMD / SEP-991) for a single MCP server.
+ *
+ * The authorization server fetches this document at the URL used as the client_id to learn the
+ * client's metadata. It must be publicly reachable (no auth) and declare exactly the redirect_uri
+ * LibreChat uses for this server's OAuth callback, otherwise the authorization server rejects the
+ * redirect. Returns only public client metadata — never secrets.
+ */
+export function createMCPOAuthClientMetadataHandler(): RequestHandler<OAuthParams> {
+  return (req, res) => {
+    try {
+      const { serverName } = req.params;
+      const baseUrl = process.env.DOMAIN_SERVER || 'http://localhost:3080';
+      const callbackPath = serverName
+        ? `/api/mcp/${serverName}/oauth/callback`
+        : '/api/mcp/oauth/callback';
+      const redirectUri = getOAuthCallbackUrl(baseUrl, callbackPath);
+
+      res.setHeader('Content-Type', 'application/json');
+      res.json({
+        client_name: 'LibreChat MCP Client',
+        redirect_uris: [redirectUri],
+        token_endpoint_auth_method: 'none',
+        grant_types: ['authorization_code', 'refresh_token'],
+        response_types: ['code'],
+      });
+    } catch (error) {
+      logger.error(
+        '[MCP OAuth] Failed to serve client metadata document',
+        getSafeErrorMetadata(error),
+      );
+      res.status(500).json({ error: 'Failed to serve client metadata document' });
     }
   };
 }

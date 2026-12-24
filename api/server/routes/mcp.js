@@ -12,6 +12,7 @@ const {
   createMCPOAuthInitiateHandler,
   createMCPOAuthCallbackHandler,
   createMCPOAuthBindHandler,
+  createMCPOAuthClientMetadataHandler,
   getSafeErrorMetadata,
   createSafeUser,
   MCPOAuthHandler,
@@ -138,6 +139,13 @@ router.get(
     oauth: MCPOAuthHandler,
   }),
 );
+
+/**
+ * Serve LibreChat's Client ID Metadata Document (CIMD / SEP-991) for a server.
+ * Publicly reachable so the OAuth authorization server can fetch it; returns only
+ * public client metadata (name + redirect_uris), never secrets.
+ */
+router.get('/:serverName/oauth/client-metadata', createMCPOAuthClientMetadataHandler());
 
 router.get(
   '/:serverName/oauth/callback',

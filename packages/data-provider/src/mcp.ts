@@ -138,6 +138,14 @@ const OAuthOptionsBaseSchema = z.object({
    * from user-managed servers.
    */
   send_resource_parameter: z.boolean().optional(),
+  /**
+   * Public URL of LibreChat's Client ID Metadata Document (CIMD / SEP-991).
+   * When an MCP server advertises `client_id_metadata_document_supported`, LibreChat uses
+   * this URL as its `client_id` instead of dynamic client registration. Defaults to the
+   * auto-hosted `{DOMAIN_SERVER}/api/mcp/{serverName}/oauth/client-metadata`. Override when
+   * LibreChat is not publicly reachable (host the document elsewhere).
+   */
+  client_id_metadata_document_url: z.string().url().optional(),
   /** OAuth revocation endpoint (optional - can be auto-discovered) */
   revocation_endpoint: z
     .string()
@@ -175,6 +183,7 @@ const UserOAuthOptionsSchema = OAuthOptionsBaseSchema.omit({
   audience: true,
   forward_audience_on_refresh: true,
   send_resource_parameter: true,
+  client_id_metadata_document_url: true,
   client_secretPreview: true,
 })
   .extend({
