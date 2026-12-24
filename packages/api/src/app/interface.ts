@@ -6,7 +6,7 @@ type InterfaceConfig = NonNullable<AppConfig['interfaceConfig']>;
 
 type PreLoginInterface = Pick<
   InterfaceConfig,
-  'privacyPolicy' | 'termsOfService' | 'buildInfo' | 'theme' | 'logo'
+  'privacyPolicy' | 'termsOfService' | 'buildInfo' | 'theme' | 'logo' | 'toolIndicatorScale'
 >;
 
 type PolicyLinks = Pick<InterfaceConfig, 'privacyPolicy' | 'termsOfService'>;
@@ -111,7 +111,7 @@ export function buildPreLoginInterface(
   if (!interfaceConfig) {
     return undefined;
   }
-  const { privacyPolicy, termsOfService, buildInfo, theme, logo } =
+  const { privacyPolicy, termsOfService, buildInfo, theme, logo, toolIndicatorScale } =
     withSafePolicyLinks(interfaceConfig);
   const selected: PreLoginInterface = {
     ...(privacyPolicy && { privacyPolicy }),
@@ -119,6 +119,7 @@ export function buildPreLoginInterface(
     ...(buildInfo === false && { buildInfo }),
     ...(theme && { theme }),
     ...(logo && { logo }),
+    ...(toolIndicatorScale != null && { toolIndicatorScale }),
   };
   return Object.keys(selected).length > 0 ? selected : undefined;
 }
