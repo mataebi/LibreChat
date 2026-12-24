@@ -112,6 +112,7 @@ const RECOGNIZED_PROVIDERS = new Set([
   'openrouter',
   'xai',
   'deepseek',
+  'hero',
   'ollama',
   'bedrock',
 ]);
@@ -467,7 +468,12 @@ export function formatToolContent(
   const isOptedInEndpoint =
     !RECOGNIZED_PROVIDERS.has(provider) &&
     hasOnlyAcceptedImages(result?.content ?? [], metadata?.imageInputMimeTypes);
-  const isRecognizedProvider = RECOGNIZED_PROVIDERS.has(provider) || isOptedInEndpoint;
+  const isRecognizedProvider =
+    RECOGNIZED_PROVIDERS.has(provider) ||
+    [...RECOGNIZED_PROVIDERS].some(
+      (p) => typeof provider === 'string' && provider.toLowerCase().startsWith(p),
+    ) ||
+    isOptedInEndpoint;
   // Truthiness, not != null: an empty resourceUri/serverName/toolName cannot address an app, and a
   // single predicate keeps this gate and the synthesis below from drifting apart.
   const hasSyntheticApp = !!(
