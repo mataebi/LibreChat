@@ -95,6 +95,7 @@ export async function loadDefaultInterface({
     termsOfService: interfaceConfig?.termsOfService ?? defaults.termsOfService,
     mcpServers: interfaceConfig?.mcpServers ?? defaults.mcpServers,
     customWelcome: interfaceConfig?.customWelcome ?? defaults.customWelcome,
+    toolIndicatorScale: interfaceConfig?.toolIndicatorScale ?? defaults.toolIndicatorScale,
     landingHeading: interfaceConfig?.landingHeading ?? defaults.landingHeading,
     landingFooter: interfaceConfig?.landingFooter ?? defaults.landingFooter,
     messageAuthor: interfaceConfig?.messageAuthor ?? defaults.messageAuthor,
