@@ -934,3 +934,11 @@ html[data-input-modality='keyboard'] .animate-popover-top-left {
   transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 }
+
+/* Tool icon size is config-driven: .composer-tool-icon wraps the tool glyph and
+   the composer root sets --tool-icon-size from --tool-indicator-scale. Scoped to
+   the composer chips and unlayered so it beats the icon's own icon-md utility. */
+[data-testid^="composer-active-"] .composer-tool-icon svg {
+  width: var(--tool-icon-size);
+  height: var(--tool-icon-size);
+}
