@@ -70,7 +70,7 @@ function Tool({
                 {pressed === true && (
                   <Check
                     strokeWidth={3}
-                    className="bg-surface-primary text-accent-primary-hover absolute -end-0.5 -bottom-0.5 h-[calc(var(--spacing)*1.5*var(--tool-indicator-scale,1))] w-[calc(var(--spacing)*1.5*var(--tool-indicator-scale,1))] rounded-full p-px"
+                    className="bg-surface-primary text-accent-primary-hover absolute -end-1 -bottom-1 h-[calc(var(--spacing)*2*var(--tool-indicator-scale,1))] w-[calc(var(--spacing)*2*var(--tool-indicator-scale,1))] rounded-full p-px"
                   />
                 )}
               </span>
