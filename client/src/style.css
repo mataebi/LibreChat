@@ -934,16 +934,3 @@ html[data-input-modality='keyboard'] .animate-popover-top-left {
   transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 }
-
-/* Composer tool/MCP indicator size is config-driven via
-   `interface.toolIndicatorScale`: the composer root (Bar.tsx) sets
-   `--tool-indicator-scale`, and the chip components (Button `composer-tool`
-   variant, Tool, ServersChip) scale their box, font, icon, check badge and
-   chevron proportionally through `calc(... * var(--tool-indicator-scale,1))`.
-   This block only covers the remove (×) control and any passed-in icon glyphs
-   that carry their own size class, so they scale in lockstep with the chip. */
-[data-testid^="composer-active-"] svg,
-[data-testid="composer-mcp-servers"] svg {
-  width: calc(var(--spacing) * 4 * var(--tool-indicator-scale, 1));
-  height: calc(var(--spacing) * 4 * var(--tool-indicator-scale, 1));
-}
