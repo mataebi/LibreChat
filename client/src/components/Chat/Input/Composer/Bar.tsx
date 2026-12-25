@@ -394,7 +394,10 @@ function Bar({
     <div
       ref={rootRef}
       className={barClass}
-      style={{ ['--tool-indicator-scale' as string]: String(toolIndicatorScale) }}
+      style={{
+        ['--tool-indicator-scale' as string]: String(toolIndicatorScale),
+        ['--tool-icon-size' as string]: `calc(var(--spacing)*4*var(--tool-indicator-scale,1))`,
+      }}
     >
       {/* Full-width rows, so the chips run right across the composer including
           the corner the `+` sits in. Labelled the same as the row below: one
