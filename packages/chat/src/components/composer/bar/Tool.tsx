@@ -62,8 +62,8 @@ function Tool({
           >
             {icon != null && (
               <span className="relative flex shrink-0 items-center" aria-hidden="true">
-                {/* Icon is sized here, scoped to the icon only so the on-badge below keeps its own size. */}
-                <span className="flex shrink-0 items-center [&>svg]:h-[var(--tool-icon-size)] [&>svg]:w-[var(--tool-icon-size)]">
+                {/* Icon is sized via the .composer-tool-icon svg rule (style.css), scoped so the on-badge below keeps its own size. */}
+                <span className="composer-tool-icon flex shrink-0 items-center">
                   {icon}
                 </span>
                 {/* On is also a check on the icon, so the state does not rest on colour alone. */}
